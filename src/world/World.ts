@@ -204,7 +204,7 @@ export class World {
     void document.fonts.load('italic 900 100px Barlow').then(() => {
       const sign = (text: string, colour: string, wide: number, x: number, y: number, z: number) => { const m = words(text, colour, wide, x, z, Math.PI, y); m.geometry.rotateX(Math.PI / 2); this.root.add(m) } // stood up
       for (const side of [-1, 1]) for (let m = 50; m < length - 15; m += 50) sign(String(m), '#26272d', 1.15, X(side * (EDGE + 0.9)), 2.1, m - 0.075)
-      sign('FINISH', '#f3ead6', 3.2, 0, 6.65, length + 1.28)
+      sign('FINISH', '#f3ead6', 2, 0, 6.65, length + 1.28)
       ;['STRAIGHT ON', 'NEARLY', 'MIND THE GAP', 'NO STOPPING'].forEach((t, i) => this.root.add(words(t, dark ? '#5a5d68' : '#e4dfd2', Math.min(5.4, t.length * 0.62), X((i % 2 ? 1 : -1) * LANE), length * (0.24 + i * 0.19), Math.PI, Y.mark + 0.04)))
       for (const lane of [-LANE, LANE]) this.root.add(words('BRAKE', dark ? '#b3271d' : '#ffbe3d', 5, X(lane), length + 24, Math.PI, Y.mark + 0.04))
     })
