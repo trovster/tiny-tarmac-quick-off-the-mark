@@ -93,7 +93,7 @@ export class Game {
   /** On the title screen the car goes where the menu isn't. */
   private frameUp() {
     const wide = this.canvas.clientWidth > this.canvas.clientHeight, title = this.mode === 'title'
-    this.view.aside = title && wide ? 0.22 : 0; this.view.lower = title && !wide ? 0.02 : 0
+    this.view.aside = title && wide ? 0.22 : 0; this.view.lower = !title ? 0 : wide ? 0.14 : -0.2
   }
   private wake() { try { this.sound ??= new Sound(this.muted); this.sound.setActive(true) } catch { /* sound is optional */ } }
 

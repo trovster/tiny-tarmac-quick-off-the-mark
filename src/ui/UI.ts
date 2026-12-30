@@ -28,7 +28,7 @@ function picture({ length, patches = [] }: StripDef) {
   const y = (s: number) => 66 - 60 * (1 - 1 / (1 + s / length * 1.6)) / (1 - 1 / 2.6), half = (at: number) => 12 + (at - 6) / 60 * 34
   const band = (a: number, b: number, l = -1, r = 1) => { const [p, q] = [y(a), y(b)]; return `M${60 + l * half(p)} ${p}L${60 + r * half(p)} ${p}L${60 + r * half(q)} ${q}L${60 + l * half(q)} ${q}z` }
   const squares = Array.from({ length: 12 }, (_, i) => { const row = i % 2, k = i >> 1, l = -1 + (k * 2 + row) / 6; return l < 0.99 ? band(length * (0.93 + row * 0.07), length * (1 + row * 0.07), l, l + 1 / 6) : '' }).join('')
-  return `<svg viewBox="0 0 120 70" aria-hidden="true"><path class="way" d="${band(0, length * 1.07)}"/>${patches.map(p => `<path fill="${LOOKS[p.look]}" d="${band(p.from, p.to)}"/>`).join('')}<path class="dash" d="${Array.from({ length: 7 }, (_, i) => band(i * length / 7.4, (i + 0.5) * length / 7.4, -0.03, 0.03)).join('')}"/><path class="line" d="${squares}"/></svg>`
+  return `<svg viewBox="0 0 120 70" aria-hidden="true"><path class="way" d="${band(0, length * 1.07)}"/>${patches.map(p => `<path fill="${LOOKS[p.look]}" d="${band(p.from, p.to)}"/>`).join('')}<path class="mid" d="${Array.from({ length: 7 }, (_, i) => band(i * length / 7.4, (i + 0.5) * length / 7.4, -0.03, 0.03)).join('')}"/><path class="line" d="${squares}"/></svg>`
 }
 const PICTURES = STRIPS.map(picture)
 /** How a car compares with the others, from a short bar for the worst to a full one for the best. */
@@ -247,7 +247,7 @@ export class UI {
     this.text('.revs span', car.gone ? car.spin > 1.5 && !car.parked ? 'Wheelspin' : '' : 'Revs'); this.text('.go .word', car.gone ? 'Shift' : 'Go')
     const phase = car.gone ? 'run' : 'line', top = car.gear === CAR.gears.length - 1
     if (dash.dataset.phase !== phase) this.root.dataset.phase = dash.dataset.phase = phase
-    dash.classList.toggle('sweet', !car.parked && !(car.gone && top) && car.rev >= lo && car.rev <= hi); dash.classList.toggle('over', car.rev > hi && !(top && car.rev < 0.985)); dash.classList.toggle('slip', car.gone && car.spin > 1.5)
+    dash.classList.toggle('sweet', !car.parked && !(car.gone && top) && car.rev >= lo && car.rev <= hi); dash.classList.toggle('over', car.rev > hi && !(top && car.rev < 0.985)); dash.classList.toggle('skid', car.gone && car.spin > 1.5)
     dash.classList.toggle('top', car.gone && top || car.parked)
     dash.style.setProperty('--rev', car.rev.toFixed(3)); dash.style.setProperty('--lo', lo.toFixed(3)); dash.style.setProperty('--hi', hi.toFixed(3))
     const percent = String(Math.round(car.rev * 10) * 10), revs = this.$('.revs'); if (revs.ariaValueNow !== percent) revs.ariaValueNow = percent

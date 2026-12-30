@@ -56,7 +56,7 @@ export class World {
     this.glassMaterial.emissive.set(0xffb04a).multiplyScalar(light)
     if (light < 0.4 || this.pools) return
     const m = new Matrix4()
-    this.pools = new InstancedMesh(new PlaneGeometry(24, 24).rotateX(-Math.PI / 2), glow(128, 128, 0xffa03c, (u, v) => 0.7 * light * Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2) ** 1.8), this.lamps.length)
+    this.pools = new InstancedMesh(new PlaneGeometry(24, 24).rotateX(-Math.PI / 2), glow(128, 128, this.strip.light === 'rain' ? 0xc4d6dc : 0xffa03c, (u, v) => 0.46 * light * Math.max(0, 1 - Math.hypot(u - 0.5, v - 0.5) * 2) ** 1.8), this.lamps.length)
     this.lamps.forEach((l, i) => this.pools!.setMatrixAt(i, m.makeTranslation(l.x, 0.13, l.z)))
     this.pools.frustumCulled = false; this.root.add(this.pools)
   }

@@ -87,8 +87,8 @@ export class Race {
   }
   /** How far ahead the player finished (s). Below nothing is behind. */
   get margin() { const { player, rival } = this; return player.finish && rival.finish ? rival.finish - player.finish : 0 }
-  /** Whether there's anything left to see. */
-  get finished() { return this.over > 1.9 }
+  /** Whether there's anything left to see. The rival gets a moment longer to turn up. */
+  get finished() { return this.over > (this.player.finish && !this.rival.finish && !this.rival.foul ? 3.4 : 1.9) }
 
   /** What the road and the wind do to a car, sideways (m/s²). Everyone gets the same wind. */
   private push(i: number) {

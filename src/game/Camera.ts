@@ -5,7 +5,7 @@ import { CAR } from './Car'
 const FOV = 40, VIEW = 2 * Math.tan(FOV / 2 * Math.PI / 180) // metres seen from top to bottom, per metre away
 /** How far the camera leans back from straight down, and how far away it is (m): on the line, and flat out. */
 const LEAN = [57, 50].map(d => d * Math.PI / 180), AWAY = [21, 31]
-const NARROWEST = 15.5 // always show both lanes, so portrait pulls back
+const NARROWEST = 17.5 // always show both lanes, so portrait pulls back
 
 /** Behind and above, looking up the strip: low on the line, and higher the faster it gets. */
 export class Chase {
@@ -21,8 +21,8 @@ export class Chase {
   update(c: Car, dt: number, snap = false) {
     const ease = (rate: number) => snap ? 1 : 1 - Math.exp(-rate * dt)
     this.pace += (Math.min(1, c.v / (CAR.top * 0.8)) - this.pace) * ease(1.8)
-    this.x += (c.x * 0.42 - this.x) * ease(4) // between the car and the middle, so that both lanes show
-    this.lead += (4.2 + c.v * 0.13 - this.lead) * ease(2.4)
+    this.x += (c.x * 0.32 - this.x) * ease(4) // between the car and the middle, so that both lanes show
+    this.lead += (4.4 + c.v * 0.045 - this.lead) * ease(2.4)
     const p = this.pace, lean = LEAN[0] + (LEAN[1] - LEAN[0]) * p, away = Math.max(AWAY[0] + (AWAY[1] - AWAY[0]) * p, NARROWEST / (VIEW * this.aspect)), deep = away * VIEW
     this.reach = Math.min(74, deep * 1.7 + 12)
     this.focus.set(this.x + deep * this.aspect * this.aside, 0, c.z + this.lead + deep * this.lower)
