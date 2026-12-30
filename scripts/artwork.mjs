@@ -64,7 +64,7 @@ const server = await createServer({ root: ROOT, cacheDir: 'node_modules/.vite-ar
 await server.listen()
 const STRIP = 0
 /** Each car: metres past the line, m/s, how far it has swung, and how hard its tyres are spinning. */
-const CARS = [[5.4, 9, 0.05, 4], [3.6, 7, -0.03, 7]]
+const CARS = [[4.6, 9, 0.05, 4], [7, 8, -0.03, 7]]
 const capture = async (file, format, width, height, logo, view) => {
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false })
   await send('Page.navigate', { url: `http://localhost:${server.httpServer.address().port}/` })
@@ -92,7 +92,7 @@ const capture = async (file, format, width, height, logo, view) => {
   })()`)
   await sleep(300); await shot(file, format, 88)
 }
-await capture(join(ROOT, 'brand/artwork.webp'), 'webp', 2400, 1200, false, { aside: 0.23, lower: 2.2, yaw: 2.65, away: 17.5, lean: 1.02 })
+await capture(join(ROOT, 'brand/artwork.webp'), 'webp', 2400, 1200, false, { aside: 0.29, lower: 0.6, yaw: 2.15, away: 19, lean: 0.98 })
 await capture('img/og-image.jpg', 'jpeg', 1200, 630, true, { aside: 0.235, lower: 2.2, yaw: 2.65, away: 18.5, lean: 1.02 })
 await server.close(); ws.close()
 done()
