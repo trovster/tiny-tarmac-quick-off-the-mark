@@ -22,11 +22,11 @@ export const CAR = {
   /** How far either side of the best launch revs is still a good one. */
   window: 0.075,
 }
-export type Model = 'beanpole' | 'crumpet' | 'dolores' | 'bruiser'
+export type Model = 'beanpole' | 'rod' | 'dolores' | 'bruiser'
 export interface CarDef { id: Model; name: string; note: string; colour: number; number: number; /** From the middle to the front (m). */ nose: number; top: number; power: number; grip: number; steady: number }
 /** A little better at one thing each, as a share of the standard car. */
 export const CARS: CarDef[] = [
-  { id: 'crumpet', name: 'Crumpet', note: 'Good at everything, and buttered', colour: 0xffc23d, number: 32, nose: 2.05, top: 1, power: 1, grip: 1, steady: 1 },
+  { id: 'rod', name: 'Rod', note: 'Good at everything, and runs hot', colour: 0xffc23d, number: 32, nose: 2.05, top: 1, power: 1, grip: 1, steady: 1 },
   { id: 'dolores', name: 'Dolores', note: 'Goes straight, takes her time', colour: 0x7ccbd6, number: 55, nose: 2.25, top: 1.005, power: 0.985, grip: 1.015, steady: 1.35 },
   { id: 'bruiser', name: 'Bruiser', note: 'Leaves hard, then runs out of ideas', colour: 0xd8352c, number: 70, nose: 2.4, top: 0.955, power: 1, grip: 1.05, steady: 1.05 },
   { id: 'beanpole', name: 'Beanpole', note: 'Very fast, and all over the place', colour: 0x8d5bd1, number: 1, nose: 3.3, top: 1.04, power: 1.03, grip: 0.985, steady: 0.75 },

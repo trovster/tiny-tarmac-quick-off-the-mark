@@ -59,7 +59,7 @@ for (const [file, size, fill] of [['favicon-32', 32, 1], ['apple-touch-icon', 18
 // 2. Logo: the title lockup, on its own and transparent.
 await page(`<style>${face}body{margin:0}svg{display:block;width:100vw}</style>${LOGO}`, 1500, 906, true)
 await shot('ui/logo.webp', 'webp', 90)
-// 3. The game itself, posed: Crumpet and Beanpole leaving the line at Runway Three, on green. On its own, then as the social card with the logo over it.
+// 3. The game itself, posed: Rod and Beanpole leaving the line at Runway Three, on green. On its own, then as the social card with the logo over it.
 const server = await createServer({ root: ROOT, cacheDir: 'node_modules/.vite-artwork', logLevel: 'warn', server: { port: 0, hmr: false } })
 await server.listen()
 const STRIP = 0

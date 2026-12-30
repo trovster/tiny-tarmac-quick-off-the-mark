@@ -137,3 +137,8 @@ test('reaching the final opens the next strip, bests are kept, and bad data star
   assert.deepEqual(loadBest(ids[0]), { stars: [true, false, false], place: 1, time: 7.5, reaction: 0.3 })
   for (const bad of ['{', '{"stars":3}', '[]', '7']) { store.set('tt-quick:strip:' + ids[0], bad); assert.equal(loadBest(ids[0]), null) }
 })
+test('paint and number saved for Crumpet are now Rod’s, until he gets new ones', () => {
+  const { loadChoice, saveChoice } = Storage
+  store.set('tt-quick:paint:crumpet', '4'); assert.equal(loadChoice('paint:rod', 8, 3), 4); assert.equal(loadChoice('paint:dolores', 8, 5), 5)
+  saveChoice('paint:rod', 2); assert.equal(loadChoice('paint:rod', 8, 3), 2)
+})

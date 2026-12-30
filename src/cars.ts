@@ -244,14 +244,14 @@ function sheet(rows: V[][]) {
 
 /** Big slicks at the back, and as little as possible at the front. */
 const CHASSIS: Record<Model, Chassis> = {
-  crumpet: { axles: [{ z: -1.12, x: 0.84, r: 0.48, half: 0.21, spokes: [5, 0.13, 0xd9d4c4] }, { z: 1.5, x: 0.76, r: 0.33, half: 0.075, spokes: [5, 0.08, 0xd9d4c4] }], well: 0.4 },
+  rod: { axles: [{ z: -1.12, x: 0.84, r: 0.48, half: 0.21, spokes: [5, 0.13, 0xd9d4c4] }, { z: 1.5, x: 0.76, r: 0.33, half: 0.075, spokes: [5, 0.08, 0xd9d4c4] }], well: 0.4 },
   dolores: { axles: [{ z: -1.28, x: 0.8, r: 0.46, half: 0.17, spokes: [8, 0.06, 0xd8a13a] }, { z: 1.4, x: 0.82, r: 0.36, half: 0.085, spokes: [12, 0.022, CHROME] }], arch: 0.07, well: 0.5 },
   bruiser: { axles: [{ z: -1.36, x: 0.79, r: 0.47, half: 0.19, spokes: [5, 0.12, 0xb9bec5] }, { z: 1.48, x: 0.84, r: 0.35, half: 0.1, spokes: [5, 0.085, 0xb9bec5] }], arch: 0.06, well: 0.5 },
   beanpole: { axles: [{ z: -1.62, x: 0.74, r: 0.56, half: 0.24, spokes: [6, 0.12, 0xd8a13a] }, { z: 2.86, x: 0.52, r: 0.31, half: 0.045, spokes: [18, 0.012, CHROME] }], well: 0.2 },
 }
 const BODIES: Record<Model, (k: Kit) => void> = {
   /** A hot rod: a small old coupé with its roof chopped, no bonnet, and far too much where the bonnet was. */
-  crumpet(k) {
+  rod(k) {
     k.body({
       z: [-1.62, 0.52], square: 4.5, lean: 0.05, pit: [-0.78, 0.2],
       waist: [[-1.62, 0.5], [-1.3, 0.6], [-0.6, 0.66], [0.52, 0.56]], low: [[-1.62, 0.46], [-1.3, 0.36], [0.52, 0.36]],

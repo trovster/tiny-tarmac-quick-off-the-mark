@@ -40,7 +40,7 @@ Each strip has three stars, for winning the final against three kinds of rival. 
 
 | Car | |
 | --- | --- |
-| **Crumpet** | A hot rod. Good at everything, and buttered |
+| **Rod** | A hot rod. Good at everything, and runs hot |
 | **Dolores** | A gasser. Goes straight, takes her time |
 | **Bruiser** | A muscle car. Leaves hard, then runs out of ideas |
 | **Beanpole** | A slingshot dragster. Very fast, and all over the place |

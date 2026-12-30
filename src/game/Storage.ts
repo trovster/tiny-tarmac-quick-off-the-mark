@@ -3,9 +3,10 @@ const NS = 'tt-quick'
 /** The best of every try at one strip: the star for winning at each difficulty, the furthest in the knockout (1 won it), the quickest run and the quickest reaction (s). */
 export interface Best { stars: boolean[]; place: number; time: number; reaction: number }
 
+/** Rod was called Crumpet at first, so his old paint and number still count. */
 function read<T>(key: string, fallback: T, valid: (v: T) => boolean): T {
   try {
-    const v = localStorage.getItem(`${NS}:${key}`), value = v === null ? fallback : JSON.parse(v) as T
+    const saved = (k: string) => localStorage.getItem(`${NS}:${k}`), v = saved(key) ?? saved(key.replace(/:rod$/, ':crumpet')), value = v === null ? fallback : JSON.parse(v) as T
     return valid(value) ? value : fallback
   } catch { return fallback }
 }
