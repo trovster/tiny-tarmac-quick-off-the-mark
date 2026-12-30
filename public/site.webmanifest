@@ -1,0 +1,15 @@
+{
+  "name": "Tiny Tarmac: Kerb Appeal",
+  "short_name": "Kerb Appeal",
+  "description": "Park the manners.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12382c",
+  "theme_color": "#12382c",
+  "icons": [
+    { "src": "assets/ui/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ui/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
