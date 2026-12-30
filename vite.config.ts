@@ -21,14 +21,14 @@ const offline = {
     this.emitFile({
       type: 'asset',
       fileName: 'sw.js',
-      source: `const CACHE = 'tiny-tarmac-kerb-appeal-${version}'
+      source: `const CACHE = 'tiny-tarmac-quick-off-the-mark-${version}'
 const FILES = ${JSON.stringify(files)}
 self.addEventListener('install', (e) => {
   // no-cache: check with the server, or a file the browser still holds from the last version ends up in this one
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting()))
 })
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('tiny-tarmac-kerb-appeal-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()))
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('tiny-tarmac-quick-off-the-mark-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()))
 })
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return
@@ -42,11 +42,11 @@ self.addEventListener('fetch', (e) => {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', 'VITE_')
-  const site = (env.VITE_SITE_URL || 'https://trovster.github.io/tiny-tarmac-kerb-appeal/').replace(/\/?$/, '/')
+  const site = (env.VITE_SITE_URL || 'https://tiny-tarmac-quick-off-the-mark.games.trovster.com/').replace(/\/?$/, '/')
   return {
     // Works at a domain root or a GitHub Pages repository subpath.
     base: './',
-    server: { host: '0.0.0.0', allowedHosts: ['tiny-tarmac-kerb-appeal.test'] },
+    server: { host: '0.0.0.0', allowedHosts: ['tiny-tarmac-quick-off-the-mark.test'] },
     plugins: [offline, { name: 'site-metadata', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', site) }],
     build: {
       rolldownOptions: {

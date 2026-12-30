@@ -1,9 +1,9 @@
 {
-  "name": "tiny-tarmac-kerb-appeal",
+  "name": "tiny-tarmac-quick-off-the-mark",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Park the manners.",
+  "description": "Blink and you’ve lost.",
   "engines": {
     "node": ">=24"
   },

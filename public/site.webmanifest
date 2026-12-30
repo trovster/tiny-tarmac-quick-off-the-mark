@@ -1,7 +1,7 @@
 {
-  "name": "Tiny Tarmac: Kerb Appeal",
-  "short_name": "Kerb Appeal",
-  "description": "Park the manners.",
+  "name": "Tiny Tarmac: Quick Off the Mark",
+  "short_name": "Quick Off",
+  "description": "Blink and you’ve lost.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
