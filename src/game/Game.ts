@@ -220,7 +220,7 @@ export class Game {
     const { race } = this, { player, rival } = race, { car } = player, touch = document.body.classList.contains('touch'), lamps = race.time > 1.1 ? -1 : race.lights
     if (lamps !== this.lamps) {
       if (lamps > 0 && lamps < 4) this.sound?.play('light')
-      if (lamps === 4) { this.sound?.play('go'); if (!car.gone) this.haptics.play(FEEL.go) }
+      if (lamps === 4) { this.ui.toast(''); this.sound?.play('go'); if (!car.gone) this.haptics.play(FEEL.go) }
       this.lamps = lamps; this.ui.lights(lamps)
     }
     if (!car.gone) {
