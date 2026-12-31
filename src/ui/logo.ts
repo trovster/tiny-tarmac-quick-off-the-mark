@@ -29,6 +29,8 @@ export const ICON = `
   ${CAR}`
 /** Where they stand on the logo: the flag is in the same place on every Flat Out game, and stays inside the end of the slab under it. */
 const CAR_AT = 'translate(540 -19) scale(1.05)', FLAG_AT = 'translate(860 34) scale(.95)'
+/** The tagline, and again with a narrower outline: the wide one alone leaves see-through specks inside letters like o. The words are a little closer together than usual, or there would be more between them. */
+const outlined = (text: string) => text + text.replace('stroke-width="14"', 'stroke-width="7"')
 /** The title lockup: Tiny Tarmac's road-sign slabs with the car and the Flat Out flag, and a plate for the game's name. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" aria-label="Tiny Tarmac: Quick Off the Mark">
   <g transform="rotate(-3 500 300)">
@@ -44,5 +46,5 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -4 1000 604" role="img" ar
     <g transform="${CAR_AT}">${CAR}</g>
     <path fill="#c5a8ff" stroke="#26272d" stroke-width="10" stroke-linejoin="round" d="M104 416h800l-14 100H90z"/>
     <text x="494" y="497" text-anchor="middle" ${FONT} font-size="88" fill="#26272d" textLength="716" lengthAdjust="spacingAndGlyphs">QUICK OFF THE MARK</text>
-    <text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Blink and you’ve lost.</text>
+    ${outlined(`<text x="494" y="578" text-anchor="middle" ${FONT} font-size="44" fill="#fff6e4" stroke="#26272d" stroke-width="14" word-spacing="-3" stroke-linejoin="round" paint-order="stroke">Blink and you’ve lost.</text>`)}
   </g></svg>`
